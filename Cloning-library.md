@@ -18,7 +18,7 @@ var source = new MyClass<int>() { Item = 10 };
 
 
 ## What is cloned by default?
-By default all public readable/writable non-static, non-literal properties and fields.  There are several ways to effect how a class/struct is cloned.  You can either decorate your classes with certain attributes, or you can programatically configure cloning behavior using `CloneConfig<T>`.
+By default all public readable/writable non-static, non-literal properties and fields.  There are several ways to effect how a class/struct is cloned.  You can either decorate your classes with certain attributes, or you can programatically configure cloning behavior using `CloneCmdConfig<T>`.
 
 
 ## Attributed Configuration
@@ -93,15 +93,15 @@ Since HelperClass1 is decorated, anytime an instance of this type is found in th
 
 
 ## Programmatic Configuration
-All of the configuration options available using attributes are also available using `CloneConfig<T>`.  While it is easy enough to attribute classes authored by yourself, you can not decorate classes you use that are authored by another but you may still need to manipulate cloning behavior of that class.  These changes should be executed only once, likely during initialization, before any clone calls are made.  If clone calls are made before the programattic configuration is executed, the delegate used for cloning will have already been constructed and cached so the changes will not show up.
+All of the configuration options available using attributes are also available using `CloneCmdConfig<T>`.  While it is easy enough to attribute classes authored by yourself, you can not decorate classes you use that are authored by another but you may still need to manipulate cloning behavior of that class.  These changes should be executed only once, likely during initialization, before any clone calls are made.  If clone calls are made before the programattic configuration is executed, the delegate used for cloning will have already been constructed and cached so the changes will not show up.
 
 Examples:
 
-- `CloneConfig<TestStruct2>.CloneCmd = CloneCmd.All;`
-- `CloneConfig<TestStruct2>.NoClone(x => x.PropTwo);`
-- `CloneConfig<TestStruct2>.NoClone("PropFour");`
-- `CloneConfig<HelperClass1>.ShallowCloneType = true;`
-- `CloneConfig<HelperClass7>.ShallowClone(x => x.FieldOne);`
+- `CloneCmdConfig<TestStruct2>.CloneCmd = CloneCmd.All;`
+- `CloneCmdConfig<TestStruct2>.NoClone(x => x.PropTwo);`
+- `CloneCmdConfig<TestStruct2>.NoClone("PropFour");`
+- `CloneCmdConfig<HelperClass1>.ShallowCloneType = true;`
+- `CloneCmdConfig<HelperClass7>.ShallowClone(x => x.FieldOne);`
 
 
 ## Registering a initialization delegate
@@ -129,7 +129,7 @@ Example:
 
 
 ## Registering a clone delegate factory
-If the customization options available are not enough, the user can register a clone degelate factory.  The factory is responsible for determining if it supports a type for cloning and if so returning a delegate which will peform the clone.  That delegate is responsible for the entire cloning procedure of an object including initialization and checking the CopyContext if necessary to prevent cyclical traversal of the object graph.  Typically the factories are useful for generics.
+If the customization options available are not enough, the user can register a clone degelate factory.  The factory is responsible for determining if it supports a type for cloning and if so returning a delegate which will perform the clone.  That delegate is responsible for the entire cloning procedure of an object including initialization and checking the CopyContext if necessary to prevent cyclical traversal of the object graph.  Typically the factories are useful for generics.
 
 Example:
 
@@ -159,4 +159,4 @@ Example:
         }
 
         // Register the factory
-        CloneConfigHelper.UserFactories.Add(new HelperFactory());
+        CloneConfig.UserFactories.Add(new HelperFactory());

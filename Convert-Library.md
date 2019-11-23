@@ -5,9 +5,9 @@ I didn't.  This library is nothing more than a strongly typed, generic, interfac
 The signature is: ConvertTo<TTo, TFrom>.From(TFrom from, IFormatProvider provider = null);
 
 ## Sample Usage
-ConvertTo<int>.From("1");
+int value = ConvertTo<int>.From("1");
 
-ConvertTo<int>.From("1", CultureInfo.InvariantCulture);
+int value ConvertTo<int>.From("1", CultureInfo.InvariantCulture);
 
 ## Extension
 

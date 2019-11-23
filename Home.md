@@ -10,7 +10,7 @@ Access any relational database that provides an Ado.Net implementation in a linq
 
 # Deipax - Convert
 
-A strongly typed conversion library , with a generic interface, built on top of System.Convert with the intent to avoid the costs associated with boxing/unboxing.  Supports Enum, string, bool, char, sbyte, byte, short, ushort, int, unit, long, ulong, float, double, decimal, datetime, object and the nullable forms of those value types.
+A strongly typed conversion library, with a generic interface, built on top of System.Convert with the intent to avoid the costs associated with boxing/unboxing.  Supports Enum, string, bool, char, sbyte, byte, short, ushort, int, unit, long, ulong, float, double, decimal, datetime, object and the nullable forms of those value types.
 
 ## Credits 
  - The cloning functionality is heavily base off the [CloneExtensions](https://github.com/MarcinJuraszek/CloneExtensions) project authored by [Marcin Juraszek](https://github.com/MarcinJuraszek).

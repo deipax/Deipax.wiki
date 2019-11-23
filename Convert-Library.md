@@ -6,6 +6,7 @@ The signature is: ConvertTo<TTo, TFrom>.From(TFrom from, IFormatProvider provide
 
 ## Sample Usage
 ConvertTo<int>.From("1");
+
 ConvertTo<int>.From("1", CultureInfo.InvariantCulture);
 
 ## Extension

@@ -159,4 +159,4 @@ Example:
         }
 
         // Register the factory
-        CloneConfig.UserFactories.Add(new HelperFactory());
+        CloneConfig.Factories.Add(new HelperFactory());
